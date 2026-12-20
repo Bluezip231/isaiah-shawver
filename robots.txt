@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bluezip231.github.io/isaiah-shawver/sitemap.xml

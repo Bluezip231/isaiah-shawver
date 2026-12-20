@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 576">
+ <defs>
+  <pattern id="dots" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.7" fill="#51887d" opacity=".43"/></pattern>
+  <filter id="shadow" x="-30%" y="-30%" width="180%" height="180%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#143b36" flood-opacity=".19"/></filter>
+  <g id="tile"><rect width="202" height="221" x="-101" y="-108" rx="19" fill="#fffaf0" stroke="#fdfdf6" stroke-width="3"/><rect width="110" height="12" x="-55" y="47" rx="6" fill="#406260"/><rect width="70" height="8" x="-35" y="71" rx="4" fill="#b6c9bc"/></g>
+ </defs>
+ <path fill="#b6d4c6" d="M0 0h960v576H0z"/><path fill="url(#dots)" d="M0 0h960v576H0z"/>
+ <g transform="translate(480,285) rotate(-8)">
+  <path d="M-590-55H-460c50 0 20 95 80 95h182c65 0 25-84 83-84h220c63 0 15 84 85 84h205c75 0 22-95 86-95h120" fill="none" stroke="#275a50" stroke-width="7" stroke-linecap="round"/>
+  <g filter="url(#shadow)">
+   <use href="#tile" x="-296" y="41"/><use href="#tile" x="296" y="41"/>
+   <rect width="202" height="221" x="-101" y="-152" rx="19" fill="#164441"/>
+   <rect width="110" height="12" x="-55" y="3" rx="6" fill="#fff8de"/><rect width="70" height="8" x="-35" y="27" rx="4" fill="#669687"/>
+  </g>
+  <g stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+   <g stroke="#245653" transform="translate(-296,13)"><rect x="-45" y="-35" width="90" height="78" rx="9"/><path d="M-43-10h86M-23-46v19m46-19v19m-48 35h2M-1 8h2m22 0h2m-50 18h2m22 0h2"/><path d="M23 26h2" stroke="#ee6531"/></g>
+   <path stroke="#ffb268" d="M-42-103H42L11-67v28l-22 9v-37z"/>
+   <g transform="translate(296,11)" stroke="#d65327"><path fill="#ffe3b2" d="M-36-46H8L36-19V48h-72Z"/><path d="M8-46v28h28M-15 2h30m-30 19h20"/></g>
+  </g>
+  <g fill="#fbf6dd" stroke="#245653" stroke-width="6"><circle r="10" cx="-397" cy="40"/><circle r="10" cx="-195" cy="40"/><circle r="10" cx="-101" cy="-44"/><circle r="10" cx="101" cy="-44"/><circle r="10" cx="195" cy="40"/><circle r="10" cx="397" cy="40"/></g>
+  <path d="M40 37 60 122 78 99l23 38 19-11-23-38 29-5Z" stroke-linejoin="round" fill="#f26b30" stroke="#fff7e8" stroke-width="6"/>
+ </g>
+</svg>
