@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173e46">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Hint Harbor | Homework prompt builder</title>
+<style>
+:root{color-scheme:light;--ink:#183e46;--teal:#25645e;--quiet:#526763;--line:#ced6ca;--cream:#faf8ef;font-family:system-ui,sans-serif;font-size:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);line-height:1.5}
+.shell{width:min(68rem,calc(100% - 4rem));margin-inline:auto}
+header{background:var(--ink);color:#fffaf0;border-bottom:4px solid #edb95b}
+.bar,.brand,.offline,.actions,button,.section-title,.result-actions{display:flex;align-items:center}
+.bar{min-height:4.4rem;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:.7rem}
+.brand{gap:.7rem;font:600 1.5rem Georgia,serif}
+.brand-icon{width:2.05rem;height:2.05rem;color:#f1c475}
+.offline{gap:.5rem;color:#e0eae4;font-size:.85rem}
+.dot{width:.52rem;height:.52rem;border-radius:50%;background:#a9d5aa}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,19rem);align-items:center;gap:2rem;padding:2.8rem 0 2.4rem}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;line-height:1.08}
+h1{font-size:clamp(2.65rem,5.5vw,4.65rem);letter-spacing:-.055em}
+h1 em{color:var(--teal)}
+.intro{color:var(--quiet);font-size:1.07rem;max-width:35rem;margin-top:.95rem}
+.scene{width:100%;max-width:18rem;justify-self:end;height:auto}
+.workspace{display:grid;grid-template-columns:1.06fr 1fr;gap:1.25rem;align-items:stretch}
+.panel{min-width:0;border:1px solid var(--line);border-radius:1.1rem;padding:clamp(1.15rem,2.4vw,2rem);background:#fffef9;box-shadow:0 3px 0 #193d4508}
+.result-panel{background:#eaf0e7;display:flex;flex-direction:column}
+.section-title{gap:.7rem;margin-bottom:1.4rem}
+h2{font-size:clamp(1.55rem,2.7vw,2.05rem);letter-spacing:-.04em}
+.icon{width:1.25rem;height:1.25rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.section-title>.icon{width:1.45rem;height:1.45rem;color:var(--teal)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:block;font-size:.95rem;font-weight:650;margin-bottom:.38rem}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;color:var(--ink)}
+input,select{background:#fffefa;border:1px solid #94a69d;border-radius:.5rem;padding:.65rem .8rem;min-height:2.9rem}
+input::placeholder{color:#646e67}
+.topic-field{margin-top:1.1rem}
+.help,.status,.error{font-size:.88rem;margin-top:.4rem;color:var(--quiet)}
+.error{color:#93351e;font-weight:600}
+input[aria-invalid=true]{border:2px solid #a44227}
+.actions,.result-actions{gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
+button{cursor:pointer;justify-content:center;gap:.55rem;min-height:2.85rem;padding:.6rem 1.1rem;font-weight:650;border:1px solid transparent;border-radius:.55rem}
+.primary{background:var(--teal);color:white}
+.primary:hover{background:#184d48}
+.quiet{color:var(--teal);background:transparent}
+.quiet:hover{background:#dbe7db}
+.secondary{background:#fffef8;color:var(--ink);border-color:#91a69b}
+:focus-visible{outline:3px solid #9f510d;outline-offset:3px}
+.paper{position:relative;flex:1;min-height:13rem;display:grid;align-content:center;justify-items:center;text-align:center;background:#fbfbf4;border:1px solid #bdcbbd;border-radius:.55rem;padding:1.3rem;background-image:repeating-linear-gradient(transparent 0,transparent 1.66rem,#7d9c881a 1.68rem,transparent 1.71rem);background-position:0 .65rem}
+.empty-art{width:3.6rem;height:3.4rem;margin-bottom:.5rem}
+.empty-title{font:500 1.35rem/1.3 Georgia,serif}
+.empty-help{font-size:.92rem;max-width:24ch;color:var(--quiet);margin-top:.4rem}
+#result{flex:1;display:flex;flex-direction:column}
+#prompt{min-height:14rem;resize:vertical;padding:.9rem;border:1px solid #90a597;border-radius:.5rem;background:#fffef8;line-height:1.55}
+.status:empty{display:none}
+footer{margin:1.5rem 0 2rem;border-top:1px solid var(--line);padding-top:.9rem;display:flex;align-items:center;gap:.55rem;color:var(--quiet);font-size:.85rem}
+[hidden]{display:none!important}
+@media(max-width:48rem){.workspace{grid-template-columns:1fr}.hero{grid-template-columns:minmax(0,1fr) 9rem;gap:1rem}.shell{width:calc(100% - 2rem)}.paper{min-height:12rem}}
+@media(max-width:32rem){.hero{display:block;position:relative;padding:1.55rem 0}.scene{float:right;width:5.2rem;margin:0 0 .15rem .3rem}.intro{clear:both;font-size:1rem}.bar{gap:.3rem}.brand{font-size:1.25rem}.offline{font-size:.78rem}.pair{gap:.65rem}.section-title{margin-bottom:1rem}.actions{gap:.3rem}}
+@media(max-width:22rem){.pair{grid-template-columns:1fr}.actions button{padding-inline:.8rem}}
+</style>
+<link rel="canonical" href="https://bluezip231.github.io/isaiah-shawver/hint-harbor.html"><meta property="og:image" content="https://bluezip231.github.io/isaiah-shawver/assets/share-hint-harbor.jpg"><meta property="og:title" content="Hint Harbor | Homework prompt builder"><meta property="og:description" content="Build a tutoring prompt that leaves room for a child to think."></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="book" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 12q7-2 13 4 6-6 13-4v13q-7-2-13 3-6-5-13-3zM16 16v12M5 8l5 1M27 8l-5 1M16 3v5M9 4l2 4M23 4l-2 4"/></g></symbol>
+<symbol id="pencil" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L20 8l-4-4zM13 7l4 4M4 16l4 4"/></symbol>
+<symbol id="speech" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM7 9h10M7 13h6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+</defs></svg>
+<header><div class="shell bar"><div class="brand"><svg class="brand-icon" aria-hidden="true"><use href="#book"/></svg>Hint Harbor</div><span class="offline"><span class="dot"></span>Runs on this device</span></div></header>
+<main class="shell"><a style="display:inline-flex;align-items:center;min-height:44px;color:#22594f;font-weight:650" href="haven.html">← Back to Haven</a>
+<section class="hero" aria-labelledby="headline">
+<svg class="scene" style="grid-row:1;grid-column:2" width="300" height="185" viewBox="0 0 300 185" role="img" aria-label="A striped lighthouse above gentle waves in the evening sun">
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(27)"><path d="M1 0v6" stroke="#386b63" stroke-width="1.4"/></pattern></defs>
+<circle cx="173" cy="78" r="61" fill="#f5e5b9"/><circle cx="208" cy="58" r="18" fill="#edb255"/>
+<g fill="none" stroke="#587f75" stroke-linecap="round" stroke-width="1.7"><path d="M33 112h64m-43-6h24m151-11h38m-25 6h38M189 28q5-3 10 1 2-6 8-6M68 57q6-3 11 2 3-7 10-7"/></g>
+<path d="m107 62 39-10v12z" fill="#e0b65b"/><path d="m103 61-45 7 48-15z" fill="#efcf86"/>
+<g stroke="#244d4c" stroke-width="2" stroke-linejoin="round">
+<path d="m116 138 12-75h19l12 75z" fill="#fff6db"/><path d="m124 88 25-8 2 13-29 10zm-5 30 34-11 2 13-38 12z" fill="#c36642"/>
+<path d="M124 52h26v11h-26z" fill="#eab961"/><path d="m121 51 16-10 16 10zM121 65h32v4h-32z" fill="#244d4c"/><path d="M137 41v-5m-7 17v9m9-9v9"/>
+<path d="M96 135v-20h20v20" fill="#f3e1b5"/><path d="m91 115 15-12 15 12z" fill="#b86345"/>
+<path d="M103 135v-9h6v9m27-39v7m2 21v8" fill="#244d4c"/>
+</g><path d="m38 143 27-9 22-1 11-5 13 3 20-4 24 3 17 9 27 5 15 6H32z" fill="#689284"/><path d="m33 148 43-10 23 2 31-8 28 4 28 9 27 5z" fill="url(#hatch)"/>
+<g fill="none" stroke="#326660" stroke-width="1.8" stroke-linecap="round"><path d="M12 151q21-5 42 0t42 0 42 0 42 0 42 0 42 0M33 159q16-4 32 0t32 0m18 1q15-4 30 0t30 0m16-1q14-4 28 0t28 0M66 169q15-3 30 0t30 0m25-1q15-3 30 0t24 0"/></g>
+</svg>
+<div style="grid-row:1;grid-column:1"><h1>A little hint goes<br><em>a long way.</em></h1><p class="intro">Turn a homework topic into a prompt for an AI tutor, so your grandchild can work it out one hint at a time.</p></div>
+</section>
+<div class="workspace">
+<section class="panel" aria-labelledby="build-title"><div class="section-title"><svg class="icon" aria-hidden="true"><use href="#pencil"/></svg><h2 id="build-title">Build a prompt</h2></div>
+<form id="builder" novalidate autocomplete="off">
+<div class="pair"><div><label for="subject">Subject</label><select id="subject"><option>Math</option><option>Reading</option><option>Writing</option><option>Science</option><option>Social studies</option></select></div>
+<div><label for="grade">Grade level</label><select id="grade"><option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option selected>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></div></div>
+<div class="topic-field"><label for="topic">Homework topic</label><input id="topic" required placeholder="e.g. Sharing toy shells" aria-describedby="topic-help error"><p class="help" id="topic-help">Use the idea your grandchild is learning. Leave out names.</p><p id="error" class="error" role="alert" hidden>Enter a topic, like sharing pretend picnic baskets, then try again.</p></div>
+<div class="actions"><button class="primary" type="submit">Create prompt<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button class="quiet" type="reset"><svg class="icon" aria-hidden="true"><use href="#reset-icon"/></svg>Reset</button></div>
+</form></section>
+<section class="panel result-panel" aria-labelledby="result-title"><div class="section-title"><svg class="icon" aria-hidden="true"><use href="#speech"/></svg><h2 id="result-title">Your tutor prompt</h2></div>
+<div id="empty" class="paper"><svg class="empty-art" viewBox="0 0 60 54" aria-hidden="true"><g stroke="#548379" stroke-width="2" stroke-linejoin="round"><path d="m23 19 29-4 4 27-8-4-22 3z" fill="#dbe6d8"/><path d="m5 9 36 2-1 25-22-1-9 7 1-8-6-1z" fill="#fcf7e3"/><path d="m13 17 20 1m-20 6 13 1" fill="none" stroke-linecap="round"/></g></svg><p class="empty-title">Your prompt will appear here</p><p class="empty-help">Create it, then copy it into your AI tutor to start.</p></div>
+<div id="result" hidden><textarea id="prompt" aria-labelledby="result-title" readonly></textarea><div class="result-actions"><button class="primary" id="copy" type="button">Copy prompt</button><button class="secondary" id="select-text" type="button">Select text</button></div></div><p id="status" class="status" role="status"></p>
+</section></div>
+<footer><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Your homework details stay on this page.</footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const form = byId('builder');
+const topic = byId('topic');
+const promptBox = byId('prompt');
+const statusLine = byId('status');
+function clearResult() {
+  promptBox.value = '';
+  byId('result').hidden = true;
+  byId('empty').hidden = false;
+  statusLine.textContent = '';
+}
+function clearError() {
+  topic.removeAttribute('aria-invalid');
+  byId('error').hidden = true;
+}
+form.addEventListener('input', () => {
+  clearResult();
+  if (topic.value.trim()) clearError();
+});
+form.addEventListener('reset', () => {
+  clearError();
+  clearResult();
+  byId('subject').focus();
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const idea = topic.value.trim();
+  if (!idea) {
+    clearResult();
+    topic.setAttribute('aria-invalid', 'true');
+    byId('error').hidden = false;
+    topic.focus();
+    return;
+  }
+  clearError();
+  promptBox.value = `Be a patient homework tutor for my grandchild. Our subject is ${byId('subject').value}, our grade level is ${byId('grade').value}, and our topic is “${idea}”.\n\nUse words and examples that fit this grade level. Start with one small hint. Wait for my grandchild to try and reply before giving another hint. Use their attempt to choose the next hint. Give only one hint at a time, and never reveal the answer or a worked solution.`;
+  byId('empty').hidden = true;
+  byId('result').hidden = false;
+  statusLine.textContent = '';
+  promptBox.focus();
+  promptBox.setSelectionRange(0, 0);
+  promptBox.scrollTop = 0;
+});
+function selectPrompt(message) {
+  promptBox.focus();
+  promptBox.select();
+  statusLine.textContent = message;
+}
+byId('select-text').addEventListener('click', () => selectPrompt('Text selected. Use your device’s Copy command.'));
+byId('copy').addEventListener('click', async () => {
+  const value = promptBox.value;
+  try {
+    await navigator.clipboard.writeText(value);
+    if (promptBox.value === value) statusLine.textContent = 'Prompt copied. Paste it into your AI tutor.';
+  } catch {
+    if (promptBox.value === value) selectPrompt('Text selected. Use your device’s Copy command.');
+  }
+});
+</script>
+</body>
+</html>

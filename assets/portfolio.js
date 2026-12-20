@@ -79,8 +79,33 @@ if(sample) {
       choices.forEach(item=>item.setAttribute('aria-pressed',String(button===item)))
       const template=get('#choice'+index)
       response.replaceChildren(template.content.cloneNode(true))
-      status.textContent=button.textContent+' selected'
+      status.textContent = response.querySelector('h3').textContent + ' ' + response.querySelector('p').textContent
     })
   })
 }
 document.documentElement.classList.add('ready')
+const motionControl = get('.motion-toggle')
+if (motionControl) {
+  const scene = get('.hero')
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let stopped = false, onscreen = true
+  function syncScene() {
+    scene.classList.toggle('moving', !reduce.matches)
+    scene.classList.toggle('rest', stopped || !onscreen || document.hidden)
+    motionControl.hidden = reduce.matches
+    motionControl.classList.toggle('paused', stopped)
+    const label = stopped ? 'Resume illustration' : 'Pause illustration'
+    motionControl.setAttribute('aria-label', label)
+    motionControl.title = label
+  }
+  motionControl.addEventListener('click', () => { stopped = !stopped; syncScene() })
+  reduce.addEventListener('change', syncScene)
+  document.addEventListener('visibilitychange', syncScene)
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      onscreen = entries[0].isIntersecting
+      syncScene()
+    }).observe(scene)
+  }
+  syncScene()
+}

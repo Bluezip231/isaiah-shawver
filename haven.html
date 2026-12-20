@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haven | Isaiah Shawver</title>
+<meta name="description" content="I built an assistant that can find an old decision, build a tool and test it in a browser. Try a homework helper it made.">
+<meta name="theme-color" content="#fff6e5">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://bluezip231.github.io/isaiah-shawver/haven.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Haven | Isaiah Shawver">
+<meta property="og:description" content="I built an assistant that can find an old decision, build a tool and test it in a browser. Try a homework helper it made.">
+<meta property="og:url" content="https://bluezip231.github.io/isaiah-shawver/haven.html"><meta property="og:image" content="https://bluezip231.github.io/isaiah-shawver/assets/share-haven.jpg">
+<meta property="og:image:alt" content="Hint Harbor, a homework tool built by Haven">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://bluezip231.github.io/isaiah-shawver/assets/share-haven.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" as="font" href="assets/dm.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="assets/fraunces.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=4">
+<script src="assets/portfolio.js?v=4" defer></script></head><body id="top"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a href="./#top" class="brand" aria-label="Isaiah Shawver home"><img width="46" height="44" src="assets/mark.svg" alt="">Isaiah Shawver</a>
+<nav aria-label="Main"><div id="links"><a href="./#work">Work</a><a href="haven.html">Haven</a><a href="./#about">About</a></div>
+<a class="pill nav-cta" href="#contact">Get in touch <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<button type="button" class="mobile-toggle" aria-controls="links" aria-expanded="false" aria-label="Main menu"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12m0-12L6 18"/></svg></button></nav>
+</div></header>
+<main id="main" class="wrap detail">
+<a class="back" href="./#work"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg> All projects</a>
+<section class="case">
+<div class="case-copy"><div class="kicker">AI assistant<span></span>Personal project</div>
+<h1>Haven</h1>
+<p>I wanted to ask for a tool from my phone and come back to something I could try. So I built Haven, an assistant that helps me remember decisions, write software and test it.</p>
+<a class="pill primary" href="hint-harbor.html">Try Hint Harbor <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<figure class="film">
+<video width="1024" height="744" controls playsinline preload="none" poster="assets/harbor-screen.jpg" aria-label="See a tool that Haven built" aria-describedby="movie-description">
+<source src="assets/hint-harbor.mp4" type="video/mp4">
+<a href="assets/hint-harbor.mp4">Open the screen recording</a></video>
+<figcaption><strong>See a tool that Haven built</strong> · Silent screen recording</figcaption>
+<details><summary>Read the walkthrough</summary><p id="movie-description">A grandparent picks fifth grade science and asks why shadows change size. Hint Harbor writes a prompt asking a tutor to give one hint at a time.</p></details></figure>
+</section>
+<div class="case-body"><section><h2>What I built</h2><p>I built a way to look up messages even when I misspell a project name. Haven searches the conversation it’s allowed to see, checks the original message and follows corrections before it answers.</p><p>Haven itself stays private. You can try Hint Harbor, a tool it built for grandparents. Pick a subject and a grade, then turn a homework question into a tutoring prompt. It works on this device.</p></section>
+<section class="sample"><h2>Which note should it trust?</h2><p>Try this fictional example of a schedule change. These sample notes are built into the page.</p><div class="choices" role="group" aria-label="Which note should it trust?"><button type="button" aria-pressed="true">First note</button><button type="button" aria-pressed="false">Correction</button><button type="button" aria-pressed="false">Final answer</button></div>
+<div><span role="status" aria-atomic="true" class="visually-hidden sample-status"></span><div class="response"><h3>Bingo is on Friday.</h3><p>The original schedule lists bingo at 1 PM. Quoting only this note would send someone there for nothing.</p></div></div><template id="choice0"><h3>Bingo is on Friday.</h3><p>The original schedule lists bingo at 1 PM. Quoting only this note would send someone there for nothing.</p></template><template id="choice1"><h3>Friday’s bingo is canceled.</h3><p>A later reply changes the plan. Haven follows the correction and keeps the original as context.</p></template><template id="choice2"><h3>Skip the trip this Friday.</h3><p>The latest note says bingo is canceled. I built Haven to point back to the correction so I can check it myself.</p></template>
+<noscript><h3>Friday’s bingo is canceled.</h3><p>A later reply changes the plan. Haven follows the correction and keeps the original as context.</p><h3>Skip the trip this Friday.</h3><p>The latest note says bingo is canceled. I built Haven to point back to the correction so I can check it myself.</p></noscript></section></div>
+<section class="process"><div><div class="kicker">Engineering notes</div><h2>How I check the work</h2></div><div><p>I gave Haven a build process that starts with a plan and a list of things a person should be able to do. It can open a project in a browser, try those actions and record what failed.</p><p>For Hint Harbor, one check creates a science prompt, then resets the form. It checks that the old prompt disappears and the grade returns to its starting value.</p></div></section>
+
+<a class="next" href="promptville.html"><span class="kicker">Next project</span><strong>Promptville <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong></a></main><footer id="contact">
+<div class="wrap"><div class="contact-row"><div><div class="kicker"><svg class="icon bloom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(0 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(30 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(60 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(90 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(120 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(150 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(180 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(210 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(240 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(270 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(300 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(330 12 12)"/></svg> Get in touch</div>
+<h2>Let’s talk<span>.</span></h2></div>
+<div><p>Tried one of my projects? I’d love to hear what worked and what got in your way.</p>
+<div class="email-row"><a class="email" href="mailto:hi@ishawver.com?subject=Haven%20inquiry">hi@ishawver.com <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<button type="button" class="copy" aria-label="Copy email address" title="Copy email address" data-copy hidden><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4q0-1-2-1H5Q3 3 3 5v9q0 2 2 2h.6"/></svg></button></div>
+<div role="status" class="copy-status"></div><div class="profiles"><a href="https://www.linkedin.com/in/isaiah-shawver-1404873a7" rel="me">LinkedIn <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/Bluezip231" rel="me">GitHub <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></div>
+<div class="signature"><span>© 2026 Isaiah Shawver</span><a href="#top">Back to top <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></div></div></footer></body></html>
