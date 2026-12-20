@@ -9,17 +9,19 @@
 <link rel="canonical" href="https://bluezip231.github.io/isaiah-shawver/bulletin-workshop.html">
 <meta property="og:type" content="website"><meta property="og:title" content="Bulletin Workshop | Isaiah Shawver">
 <meta property="og:description" content="Connect a few steps to turn a week of schedule changes into a notice. Try showing just the cancellations.">
-<meta property="og:url" content="https://bluezip231.github.io/isaiah-shawver/bulletin-workshop.html"><meta property="og:image" content="https://bluezip231.github.io/isaiah-shawver/assets/river.jpg">
-<meta property="og:image:alt" content="An illustrated sunset over Huntington, West Virginia">
+<meta property="og:url" content="https://bluezip231.github.io/isaiah-shawver/bulletin-workshop.html"><meta property="og:image" content="https://bluezip231.github.io/isaiah-shawver/assets/share-bulletin-workshop.jpg">
+<meta property="og:image:alt" content="Three connected steps in the bulletin editor">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://bluezip231.github.io/isaiah-shawver/assets/share-bulletin-workshop.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="assets/dm.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="assets/fraunces.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=2">
-<script src="assets/portfolio.js" defer></script></head><body id="top"><a class="skip" href="#main">Skip to content</a>
+<link rel="stylesheet" href="assets/site.css?v=4">
+<script src="assets/portfolio.js?v=4" defer></script></head><body id="top"><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
 <a href="./#top" class="brand" aria-label="Isaiah Shawver home"><img width="46" height="44" src="assets/mark.svg" alt="">Isaiah Shawver</a>
-<nav aria-label="Main"><div id="links"><a href="./#work">Work</a><a href="./#about">About</a></div>
+<nav aria-label="Main"><div id="links"><a href="./#work">Work</a><a href="haven.html">Haven</a><a href="./#about">About</a></div>
 <a class="pill nav-cta" href="#contact">Get in touch <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 <button type="button" class="mobile-toggle" aria-controls="links" aria-expanded="false" aria-label="Main menu"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12m0-12L6 18"/></svg></button></nav>
 </div></header>
@@ -30,12 +32,18 @@
 <h1>Bulletin Workshop</h1>
 <p>If bingo gets canceled, no one should have to read a whole week’s schedule to find out. I wanted a volunteer to be able to turn changes into a clear notice in a few clicks.</p>
 <a class="pill primary" href="https://learn.ishawver.com/learn/workflow.html">Open workshop <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
-<figure><img width="960" height="576" alt="A calendar linked to a filter and a bulletin draft" src="assets/bulletin.svg"><figcaption>The three steps in a basic bulletin workflow.</figcaption></figure>
+<figure class="film">
+<video width="1184" height="792" controls playsinline preload="none" poster="assets/workshop-screen.jpg" aria-label="From two changes to one cancellation" aria-describedby="movie-description">
+<source src="assets/workflow.mp4" type="video/mp4">
+<a href="assets/workflow.mp4">Open the screen recording</a></video>
+<figcaption><strong>From two changes to one cancellation</strong> · Silent screen recording</figcaption>
+<details><summary>Read the walkthrough</summary><p id="movie-description">The first run lists Craft Club and bingo. The volunteer chooses Canceled only and runs the same workflow again. The new bulletin lists just bingo.</p></details></figure>
 </section>
 <div class="case-body"><section><h2>What I built</h2><p>I built an editor where you connect a schedule, a filter, and a draft. Run it and inspect the result of each step. The public workshop starts with a fictional schedule and works without a login.</p><p>Want to make a schedule yourself? <a href="https://learn.ishawver.com/learn/board.html">Open the community bulletin</a> to add events, filter them by date, and print a copy.</p></section>
 <section class="sample"><h2>Try the filter</h2><p>A craft club moved and bingo was canceled. Choose which updates belong in this sample notice.</p><div class="choices" role="group" aria-label="Try the filter"><button type="button" aria-pressed="true">All changes</button><button type="button" aria-pressed="false">Canceled only</button></div>
-<div aria-live="polite" aria-atomic="true"><span class="visually-hidden sample-status"></span><div class="response"><h3>Two updates this week</h3><p>Craft Club moved to Thursday at 3 PM in the Activity Room. Friday’s 1 PM bingo game is canceled.</p></div></div><template id="choice0"><h3>Two updates this week</h3><p>Craft Club moved to Thursday at 3 PM in the Activity Room. Friday’s 1 PM bingo game is canceled.</p></template><template id="choice1"><h3>One cancellation</h3><p>Friday’s 1 PM bingo game is canceled.</p></template>
+<div><span role="status" aria-atomic="true" class="visually-hidden sample-status"></span><div class="response"><h3>Two updates this week</h3><p>Craft Club moved to Thursday at 3 PM in the Activity Room. Friday’s 1 PM bingo game is canceled.</p></div></div><template id="choice0"><h3>Two updates this week</h3><p>Craft Club moved to Thursday at 3 PM in the Activity Room. Friday’s 1 PM bingo game is canceled.</p></template><template id="choice1"><h3>One cancellation</h3><p>Friday’s 1 PM bingo game is canceled.</p></template>
 <noscript><h3>One cancellation</h3><p>Friday’s 1 PM bingo game is canceled.</p></noscript></section></div>
+<section class="process"><div><div class="kicker">Engineering notes</div><h2>What runs between the cards</h2></div><div><p>I wrote a check that follows the connections from the schedule to the draft. If the steps loop back on themselves or a card is missing a connection, the editor asks you to fix it before it runs.</p><p>You can open each step to see exactly where the event list changed. The example runs in your browser with a fictional schedule.</p></div></section>
 
 <a class="next" href="scamkit.html"><span class="kicker">Next project</span><strong>ScamKit <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong></a></main><footer id="contact">
 <div class="wrap"><div class="contact-row"><div><div class="kicker"><svg class="icon bloom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(0 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(30 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(60 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(90 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(120 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(150 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(180 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(210 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(240 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(270 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(300 12 12)"/><path stroke-width="2.3" d="M12 2v5.5" transform="rotate(330 12 12)"/></svg> Get in touch</div>
@@ -43,5 +51,5 @@
 <div><p>Tried one of my projects? I’d love to hear what worked and what got in your way.</p>
 <div class="email-row"><a class="email" href="mailto:hi@ishawver.com?subject=Bulletin%20Workshop%20inquiry">hi@ishawver.com <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 <button type="button" class="copy" aria-label="Copy email address" title="Copy email address" data-copy hidden><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4q0-1-2-1H5Q3 3 3 5v9q0 2 2 2h.6"/></svg></button></div>
-<div role="status" class="copy-status"></div></div></div>
+<div role="status" class="copy-status"></div><div class="profiles"><a href="https://www.linkedin.com/in/isaiah-shawver-1404873a7" rel="me">LinkedIn <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/Bluezip231" rel="me">GitHub <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></div>
 <div class="signature"><span>© 2026 Isaiah Shawver</span><a href="#top">Back to top <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></div></div></footer></body></html>
