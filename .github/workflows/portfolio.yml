@@ -1,0 +1,30 @@
+name: Portfolio checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 13 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r tests/requirements.txt
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: python tests/test_links.py
+      - run: python tests/links.py
+      - run: python tests/mobile.py
+      - name: Check published destinations from the default branch
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: python tests/links.py --external
